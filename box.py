@@ -1,34 +1,26 @@
-#!/usr/bin/env python3
-"""
-box.py - the program that runs when someone starts this container.
-
-It prints the owner's hints, then every locked file in the locks/ folder,
-each one wrapped in BEGIN and END lines so it is easy to find.
-"""
 from pathlib import Path
 
-OWNER = "jordan-junior"
-
-HERE = Path(__file__).parent
-LOCKS = HERE / "locks"
-HINTS = HERE / "hints.txt"
-
+OWNER = "Tricky3rd"
 
 def main():
-    print("=" * 50)
-    print("  SECRET BOX of " + OWNER)
-    print("=" * 50)
+    print("=" * 60)
+    print(f"  SECRET BOX of {OWNER}")
+    print("=" * 60)
     print()
 
-    if HINTS.exists():
-        print(HINTS.read_text().strip())
-        print()
+    lock1 = Path("/box/locks/secret1.txt")
+    print("Level 1 is locked with a Caesar shift.")
+    print("-----BEGIN secret1.txt-----")
+    print(lock1.read_text().strip())
+    print("-----END secret1.txt-----")
+    print()
 
-    for lock in sorted(LOCKS.iterdir()):
-        print("-----BEGIN " + lock.name + "-----")
-        print(lock.read_text().strip())
-        print("-----END " + lock.name + "-----")
-        print()
+    lock2 = Path("/box/locks/secret2.txt")
+    print("Level 2 is locked with OpenSSL AES-256-CBC (-pbkdf2 -a).")
+    print("See hints.txt for clues.")
+    print("-----BEGIN secret2.txt-----")
+    print(lock2.read_text().strip())
+    print("-----END secret2.txt-----")
 
-
-main()
+if __name__ == "__main__":
+    main()

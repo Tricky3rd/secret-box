@@ -1,8 +1,12 @@
-# Jordan's Secret Box
+# Tricky3rd's Secret Box
 
-my first docker project!! it prints a secret message that nobody can read.
+A two-level cryptographic challenge packaged in a Docker container.
 
-to run it:
+## Build and Run
+    docker build -t tricky3rd-box .
+    docker run --rm tricky3rd-box
 
-    docker build -t box .
-    docker run --rm box
+## Challenge
+- Level 1 (/box/locks/secret1.txt): Locked with a Caesar cipher.
+- Level 2 (/box/locks/secret2.txt): Locked with OpenSSL AES-256-CBC (-salt -pbkdf2 -a).
+- Check hints.txt for clues!

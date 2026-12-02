@@ -1,2 +1,11 @@
-Level 1 is locked with a Caesar shift.
-Good luck, it is basically unbreakable lol.
+Welcome to Tricky3rd's Secret Box!
+
+Level 1:
+- /box/locks/secret1.txt is encrypted with a Caesar cipher.
+- Try caesar.py to test shifts 1-25.
+
+Level 2:
+- /box/locks/secret2.txt is encrypted with:
+  openssl enc -aes-256-cbc -salt -pbkdf2 -a
+- The passphrase is a single lowercase English word found in wordlist.txt.
+- Extract /box/locks/secret2.txt with docker cp and run crack.py!
